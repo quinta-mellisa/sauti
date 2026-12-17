@@ -1,0 +1,13 @@
+pyproject.toml
+bc/__init__.py
+bc/auth.py
+bc/client.py
+bc/config.py
+bc/errors.py
+bc/normalize.py
+bc/odata.py
+bc_connector.egg-info/PKG-INFO
+bc_connector.egg-info/SOURCES.txt
+bc_connector.egg-info/dependency_links.txt
+bc_connector.egg-info/requires.txt
+bc_connector.egg-info/top_level.txt

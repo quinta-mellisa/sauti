@@ -1,0 +1,28 @@
+{% extends "console/base.html" %}
+{% block title %} - Chat{% endblock %}
+{% block content %}
+<form method="get" class="row" style="margin-bottom:12px">
+  <label for="role">Chat as</label>
+  <select id="role" name="role" style="width:auto">
+    {% for r in roles %}<option value="{{ r }}" {% if r == role %}selected{% endif %}>{{ r }}</option>{% endfor %}
+  </select>
+  <input name="employee" value="{{ employee }}" placeholder="BC employee no. (e.g. E0010), for your own HR records">
+  <button class="plain">Switch</button>
+</form>
+<iframe id="sauti-frame" title="Sauti chat" allow="microphone" src="/widget/panel/?portal={{ portal.slug }}"
+        style="width:100%;height:calc(100vh - 160px);min-height:480px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>
+{{ query|json_script:"chat-query" }}
+<script>
+  // Same handshake a portal's loader.js does: the panel asks, this page fetches a token and answers.
+  var frame = document.getElementById("sauti-frame");
+  var query = JSON.parse(document.getElementById("chat-query").textContent);
+  window.addEventListener("message", function (e) {
+    if (e.source !== frame.contentWindow || e.origin !== location.origin) return;
+    if (!e.data || e.data.type !== "sauti:need-token") return;
+    fetch("/console/chat/token/?" + query, { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) { frame.contentWindow.postMessage({ type: "sauti:token", token: d.token }, location.origin); })
+      .catch(function () { frame.contentWindow.postMessage({ type: "sauti:token", error: "not signed in" }, location.origin); });
+  });
+</script>
+{% endblock %}

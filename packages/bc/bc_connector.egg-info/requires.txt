@@ -1,0 +1,4 @@
+requests>=2.32
+
+[:sys_platform == "win32"]
+requests-negotiate-sspi>=0.5

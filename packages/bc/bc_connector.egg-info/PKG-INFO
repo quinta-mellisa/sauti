@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: bc-connector
+Version: 0.1.0
+Summary: Shared Business Central connector for the Green Com portal and Sauti
+Requires-Python: >=3.11
+Requires-Dist: requests>=2.32
+Requires-Dist: requests-negotiate-sspi>=0.5; sys_platform == "win32"

@@ -1,0 +1,58 @@
+{% extends "console/base.html" %}
+{% block title %} - {{ portal.name }}{% endblock %}
+{% block content %}
+<h1>{{ portal.name }} {% if not portal.enabled %}<span class="bad">(disconnected)</span>{% endif %}</h1>
+
+<div class="card">
+  <h2>1. Give these to the developer</h2>
+  <div class="field"><label>Sauti address</label>
+    <div class="row"><input readonly value="{{ url }}" id="url"><button type="button" class="plain" data-copy="url">Copy</button></div></div>
+  <div class="field"><label>Portal ID</label>
+    <div class="row"><input readonly value="{{ portal.slug }}" id="slug"><button type="button" class="plain" data-copy="slug">Copy</button></div></div>
+  <div class="field"><label>API key</label>
+    <div class="row"><input readonly type="password" value="{{ portal.signing_secret }}" id="key" autocomplete="off">
+      <button type="button" class="plain" id="show">Show</button><button type="button" class="plain" data-copy="key">Copy</button></div>
+    <div class="help">Send the key separately from the guide. It belongs in the portal's backend, never its frontend.</div></div>
+  <a class="button" href="/console/portals/{{ portal.slug }}/guide/">Download integration guide</a>
+</div>
+
+<div class="card">
+  <h2>2. Integration guide</h2>
+  <pre>{{ guide }}</pre>
+</div>
+
+<div class="card">
+  <h2>Settings</h2>
+  <form method="post">{% csrf_token %}
+    {% for field in form %}{% include "console/field.html" %}{% endfor %}
+    <button>Save</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Access</h2>
+  <div class="row">
+    <form method="post" action="/console/portals/{{ portal.slug }}/toggle/">{% csrf_token %}
+      <button class="plain">{% if portal.enabled %}Disconnect portal{% else %}Reconnect portal{% endif %}</button></form>
+    <form method="post" action="/console/portals/{{ portal.slug }}/new-key/" id="newkey">{% csrf_token %}
+      <button class="plain">Create a new API key</button></form>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.onclick = function () {
+      navigator.clipboard.writeText(document.getElementById(b.dataset.copy).value);
+      b.textContent = "Copied";
+    };
+  });
+  document.getElementById("show").onclick = function () {
+    var k = document.getElementById("key");
+    k.type = k.type === "password" ? "text" : "password";
+    this.textContent = k.type === "password" ? "Show" : "Hide";
+  };
+  document.getElementById("newkey").onsubmit = function () {
+    return confirm("The current key will stop working immediately. Create a new one?");
+  };
+</script>
+{% endblock %}

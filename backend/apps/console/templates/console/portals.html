@@ -1,0 +1,24 @@
+{% extends "console/base.html" %}
+{% block title %} - Portals{% endblock %}
+{% block content %}
+<h1>Portals</h1>
+<div class="card">
+  <table>
+    <tr><th>Name</th><th>Address</th><th>Status</th></tr>
+    {% for p in portals %}
+    <tr><td><a href="/console/portals/{{ p.slug }}/">{{ p.name }}</a></td>
+        <td>{{ p.allowed_origins|linebreaksbr }}</td>
+        <td>{% if p.enabled %}<span class="ok">Connected</span>{% else %}<span class="bad">Disconnected</span>{% endif %}</td></tr>
+    {% empty %}
+    <tr><td colspan="3">No portals yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>Add a portal</h2>
+  <form method="post">{% csrf_token %}
+    {% for field in form %}{% include "console/field.html" %}{% endfor %}
+    <button>Add portal</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "console/base.html" %}
+{% block content %}
+<h1>Overview</h1>
+<p><a class="button" href="/console/chat/">Chat with Sauti</a></p>
+<div class="card">
+  <h2>Status</h2>
+  <table>
+    {% for name, check in checks %}
+    <tr><td>{{ name }}</td>
+        <td>{% if check.ok %}<span class="ok">Connected</span>{% else %}<span class="bad">Not connected</span> <span class="help">{{ check.detail }}</span>{% endif %}</td></tr>
+    {% endfor %}
+    <tr><td>Sauti address</td><td><code>{{ url }}</code></td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>Connect in two steps</h2>
+  <ol>
+    <li><a href="/console/business-central/">Connect Business Central</a></li>
+    <li><a href="/console/portals/">Add a portal</a> ({{ portals }} so far), then send its developer the guide and API key</li>
+  </ol>
+</div>
+{% endblock %}

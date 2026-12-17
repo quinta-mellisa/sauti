@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.sqlite3
+evals/results/
+widget_dist/
+node_modules/
+
+# BC connection saved from the Sauti console (may hold a password)
+backend/bc_connection.local.json
+
+# Demo host portal passwords
+hosts/haki-portal/users.local.json
+.vscode/

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bc-connector"
+version = "0.1.0"
+description = "Shared Business Central connector for the Green Com portal and Sauti"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.32", "requests-negotiate-sspi>=0.5; sys_platform == 'win32'"]
+
+[tool.setuptools]
+packages = ["bc"]

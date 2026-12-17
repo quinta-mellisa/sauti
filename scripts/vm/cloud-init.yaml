@@ -1,0 +1,21 @@
+#cloud-config
+# Runs once at first boot of the sauti-ai VM. Installs Tailscale and Ollama.
+# __TS_AUTHKEY__ is replaced by create_ai_vm.ps1 at deploy time (never stored in the repo).
+package_update: true
+packages: [curl, ufw]
+write_files:
+  - path: /etc/systemd/system/ollama.service.d/override.conf
+    content: |
+      [Service]
+      Environment="OLLAMA_HOST=0.0.0.0:11434"
+      Environment="OLLAMA_KEEP_ALIVE=30m"
+runcmd:
+  - curl -fsSL https://tailscale.com/install.sh | sh
+  - tailscale up --authkey=__TS_AUTHKEY__ --hostname=sauti-ai --ssh
+  - curl -fsSL https://ollama.com/install.sh | sh
+  # Defence in depth on top of the Azure NSG (which has no inbound rules): only Tailscale may reach Ollama.
+  - ufw default deny incoming
+  - ufw allow in on tailscale0
+  - ufw --force enable
+  - systemctl daemon-reload
+  - systemctl restart ollama

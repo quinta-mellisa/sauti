@@ -1,0 +1,14 @@
+{% extends "console/base.html" %}
+{% block title %} - Business Central{% endblock %}
+{% block content %}
+<h1>Business Central</h1>
+<p>{% if status.ok %}<span class="ok">Connected</span>{% else %}<span class="bad">Not connected</span> <span class="help">{{ status.detail }}</span>{% endif %}</p>
+<div class="card">
+  <form method="post">{% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}{% include "console/field.html" %}{% endfor %}
+    <p class="help">Username, key and Entra fields are only needed for those sign-in methods. A blank key or secret keeps the saved one if the address is unchanged.</p>
+    <button>Test and save</button>
+  </form>
+</div>
+{% endblock %}

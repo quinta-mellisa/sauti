@@ -1,0 +1,14 @@
+# Sauti's own Postgres (separate from the portal's). Host port 5435.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: sauti
+      POSTGRES_USER: sauti
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in backend/.env}
+    ports:
+      - "127.0.0.1:5435:5432"   # bound to localhost only
+    volumes:
+      - sauti_pg:/var/lib/postgresql/data
+volumes:
+  sauti_pg:
